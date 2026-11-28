@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+/* ธีมสีและค่าที่ใช้ร่วมกัน → ใช้เป็น bg-pur, text-ink, shadow-chunk, animate-shake ฯลฯ */
+@theme {
+  --color-cream: #fff7e6;
+  --color-ink: #2b2350;
+  --color-pur: #7c4dff;
+  --color-pink: #ff5c93;
+  --color-org: #ff9f1c;
+  --color-grn: #22c55e;
+  --color-red: #ef4444;
+  --color-blu: #26a0ff;
+
+  --shadow-chunk: 0 5px 0 rgba(43, 35, 80, 0.14);
+
+  --font-sans: var(--font-sarabun), -apple-system, "Sukhumvit Set", "Thonburi", system-ui, sans-serif;
+
+  --animate-shake: shake 0.35s;
+  --animate-fly: fly 1.1s ease-out forwards;
+
+  @keyframes shake {
+    25% {
+      transform: translateX(-7px);
+    }
+    75% {
+      transform: translateX(7px);
+    }
+  }
+  @keyframes fly {
+    to {
+      transform: translate(var(--x), -240px) rotate(300deg);
+      opacity: 0;
+    }
+  }
+}
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+  html,
+  body {
+    margin: 0;
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  html {
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: default;
+  }
+}
